@@ -28,10 +28,8 @@ public class UserService {
     public boolean login(String id, String pin) {
             if (users.containsKey(id) && users.get(id).getPin().equals(pin)) {
                 loggedInUser = users.get(id);
-                System.out.println("Login successful!");
                 return true;
             }
-        System.out.println("Invalid username or password.");
         return false;
     }
 

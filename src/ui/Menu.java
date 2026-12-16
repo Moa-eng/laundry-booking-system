@@ -1,5 +1,8 @@
 package ui;
 
+import enums.TimeSlot;
+import enums.UserRole;
+import service.BookingService;
 import service.UserService;
 
 import java.util.Scanner;
@@ -22,16 +25,45 @@ public class Menu {
 
             switch (choice) {
                 case "1":
-                    showResidentMenu();
+                    //Skapa metod av detta sen
+
+                    System.out.println("Enter apartment number:");
+                    String residentId = scanner.nextLine().trim();
+
+                    System.out.println("Enter password:");
+                    String residentPin = scanner.nextLine().trim();
+
+                    if (!userService.login(residentId, residentPin)) {
+                        System.out.println("Invalid username or password.");
+                    } else if (userService.getLoggedInUser().getRole() != UserRole.RESIDENT) {
+                        System.out.println("Access denied! Can only be accessed by residents.");
+                    } else {
+                        System.out.println("Login successful.");
+                        showResidentMenu();
+                }
+
                     break;
                 case "2":
-                    showCaretakerMenu();
+                    System.out.println("Enter Caretaker ID:");
+                    String cartakerId = scanner.nextLine().trim();
+
+                    System.out.println("Enter password:");
+                    String cartakerPin = scanner.nextLine().trim();
+
+                    if (!userService.login(cartakerId, cartakerPin)) {
+                        System.out.println("Invalid username or password.");
+                    } else if (userService.getLoggedInUser().getRole() != UserRole.CARETAKER) {
+                        System.out.println("Access denied! Can only be accessed by the caretaker.");
+                    } else {
+                        System.out.println("Login successful.");
+                        showCaretakerMenu();
+                    }
+
                     break;
-                case "0":
+                case "3":
                     return;
                 default:
                     System.out.println("Invalid choice. Please enter 1, 2 or 3!");
-                    break;
             }
         }
     }
