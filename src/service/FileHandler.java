@@ -21,9 +21,9 @@ public class FileHandler {
 
     public void saveBookingToFile(Booking booking) throws IOException {
 
-        String line = booking.getUserId().getId() + ", "
-                + booking.getDate() + ", "
-                + booking.getSlot();
+        String line = "Id: " + booking.getUserId().getId() + ", "
+                + "Date: " + booking.getDate() + ", "
+                + "Time: " + booking.getSlot();
 
         Files.writeString(
                 file,
