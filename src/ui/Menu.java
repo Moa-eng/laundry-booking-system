@@ -5,21 +5,20 @@ import enums.UserRole;
 import service.BookingService;
 import service.UserService;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 public class Menu {
 
-    Scanner scanner = new Scanner(System.in);
-    private UserService userService = new UserService();
+    private final Scanner scanner = new Scanner(System.in);
+    private final UserService userService = new UserService();
+    private final MenuActions menuActions = new MenuActions(scanner, userService);
 
-    public void selectRole(){
-
+    public void selectRole() {
         while(true) {
+            System.out.println("\n--- Role Menu ---");
             System.out.println("1. Resident");
             System.out.println("2. Caretaker");
-            System.out.println("3. Exit");
+            System.out.println("0. Exit");
             System.out.print("Choose an option: ");
 
             String choice = scanner.nextLine().toLowerCase().trim();
@@ -69,58 +68,58 @@ public class Menu {
         }
     }
 
-    private void showResidentMenu(){
+    private void showResidentMenu() {
+        while (true) {
+            System.out.println("\n--- Resident Menu ---");
             System.out.println("1. Book laundryroom");
             System.out.println("2. Show bookings");
             System.out.println("3. Report a problem");
+            System.out.println("0. Back to Role Menu");
 
             String residentChoice = scanner.nextLine().toLowerCase().trim();
 
             switch (residentChoice) {
                 case "1":
-                    while (true) {
-                        System.out.print("Enter date (YYYY-MM-DD): ");
-                        String residentInput = scanner.nextLine().toLowerCase().trim();
-                        try {
-                            LocalDate date = LocalDate.parse(residentInput);
-                            System.out.println("Showing available slots for: " + date);
-                            BookingService.getInstance().showAvailableSlots(date);
-                        } catch (DateTimeParseException e) {
-                            System.out.println("Wrong input. Try using format YYYY-MM-DD");
-                            continue;
-                        }
-                        System.out.print("Choose a time slot: ");
-                        LocalDate date = LocalDate.parse(residentInput);
-                        TimeSlot slot = TimeSlot.valueOf(scanner.nextLine().trim().toUpperCase());
-
-                        BookingService.getInstance().createBooking(userService.getLoggedInUser(), date, slot);
-                        return;
-                    }
-                case"2":
-                    System.out.println("Here's your booked slots");
+                    menuActions.handleBookLaundryRoom();
+                    break;
+                case "2":
+                    //menuActions.handleShowBookings();
+                    break;
+                case "3":
+                    //menuActions.handleReportProblem();
+                    break;
+                case "0":
                     return;
-                case"3":
-                    System.out.println("Start with describing your problem: ");
-                    String description = scanner.nextLine();
-                    System.out.println(description + " \nreporting to caretaker...");
-                    //addToProblemReport<> + date + userId
+                default:
+                    System.out.println("Invalid choice. Please enter 1, 2, 3 or 0");
+                    break;
             }
+        }
     }
 
-    private void showCaretakerMenu(){
-        System.out.println("1. Show problem reports");
-        System.out.println("2. Mark laundry room as \"Out of order\"");
+    private void showCaretakerMenu() {
+        while (true) {
+            System.out.println("\n--- Caretaker Menu ---");
+            System.out.println("1. Show problem reports");
+            System.out.println("2. Mark laundry room as \"Out of order\"");
+            System.out.println("0. Back to Caretaker Menu");
 
 
-        String caretakerChoice = scanner.nextLine().toLowerCase().trim();
+            String caretakerChoice = scanner.nextLine().toLowerCase().trim();
 
-        switch (caretakerChoice) {
-            case "1":
-                //problemReportService.showProblemReport()
-            case "2":
-                System.out.println("Laundry room is marked \"Out of order\"");
-            case "3":
-                return;
+            switch (caretakerChoice) {
+                case "1":
+                    //problemReportService.showProblemReport()
+                    break;
+                case "2":
+                    System.out.println("Laundry room is marked \"Out of order\"");
+                    break;
+                case "0":
+                    return;
+                default:
+                    System.out.println("Invalig choice. Please enter 1, 2 or 0.");
+                    break;
+            }
         }
     }
 }
