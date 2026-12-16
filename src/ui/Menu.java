@@ -5,6 +5,7 @@ import service.BookingService;
 import service.UserService;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 public class Menu {
@@ -43,17 +44,24 @@ public class Menu {
 
             switch (residentChoice) {
                 case "1":
-                    // lägg till felhantering när man tex skriver 20261215 istället för 2016-12-15
-                    System.out.print("Enter date (YYYY-MM-DD): ");
-                    LocalDate date = LocalDate.parse(scanner.nextLine().trim());
+                    while (true) {
+                        System.out.print("Enter date (YYYY-MM-DD): ");
+                        String residentInput = scanner.nextLine().toLowerCase().trim();
+                        try {
+                            LocalDate date = LocalDate.parse(residentInput);
+                            System.out.println("Showing available slots for: " + date);
+                            BookingService.getInstance().showAvailableSlots(date);
+                        } catch (DateTimeParseException e) {
+                            System.out.println("Wrong input. Try using format YYYY-MM-DD");
+                            continue;
+                        }
+                        System.out.print("Choose a time slot: ");
+                        LocalDate date = LocalDate.parse(residentInput);
+                        TimeSlot slot = TimeSlot.valueOf(scanner.nextLine().trim().toUpperCase());
 
-                    BookingService.getInstance().showAvailableSlots(date);
-
-                    System.out.print("Choose a time slot: ");
-                    TimeSlot slot = TimeSlot.valueOf(scanner.nextLine().trim().toUpperCase());
-
-                    BookingService.getInstance().createBooking(userService.getLoggedInUser(), date, slot);
-                    return;
+                        BookingService.getInstance().createBooking(userService.getLoggedInUser(), date, slot);
+                        return;
+                    }
                 case"2":
                     System.out.println("Here's your booked slots");
                     return;
