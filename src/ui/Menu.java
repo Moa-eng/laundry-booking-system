@@ -1,6 +1,7 @@
 package ui;
 
 import enums.TimeSlot;
+import enums.UserRole;
 import service.BookingService;
 import service.UserService;
 
@@ -14,6 +15,8 @@ public class Menu {
     private UserService userService = new UserService();
 
     public void selectRole(){
+
+        while(true) {
             System.out.println("1. Resident");
             System.out.println("2. Caretaker");
             System.out.println("3. Exit");
@@ -21,17 +24,48 @@ public class Menu {
 
             String choice = scanner.nextLine().toLowerCase().trim();
 
-            switch(choice) {
+            switch (choice) {
                 case "1":
-                    showResidentMenu();
-                    return;
-                case "2":
-                    showCaretakerMenu();
-                    return;
-                case "3":
+                    //Skapa metod av detta sen
+
+                    System.out.println("Enter apartment number:");
+                    String residentId = scanner.nextLine().trim();
+
+                    System.out.println("Enter password:");
+                    String residentPin = scanner.nextLine().trim();
+
+                    if (!userService.login(residentId, residentPin)) {
+                        System.out.println("Invalid username or password.");
+                    } else if (userService.getLoggedInUser().getRole() != UserRole.RESIDENT) {
+                        System.out.println("Access denied! Can only be accessed by residents.");
+                    } else {
+                        System.out.println("Login successful.");
+                        showResidentMenu();
+                }
+
                     break;
+                case "2":
+                    System.out.println("Enter Caretaker ID:");
+                    String cartakerId = scanner.nextLine().trim();
+
+                    System.out.println("Enter password:");
+                    String cartakerPin = scanner.nextLine().trim();
+
+                    if (!userService.login(cartakerId, cartakerPin)) {
+                        System.out.println("Invalid username or password.");
+                    } else if (userService.getLoggedInUser().getRole() != UserRole.CARETAKER) {
+                        System.out.println("Access denied! Can only be accessed by the caretaker.");
+                    } else {
+                        System.out.println("Login successful.");
+                        showCaretakerMenu();
+                    }
+
+                    break;
+                case "3":
+                    return;
                 default:
                     System.out.println("Invalid choice. Please enter 1, 2 or 3!");
+            }
         }
     }
 
