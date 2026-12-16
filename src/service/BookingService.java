@@ -5,6 +5,7 @@ import enums.UserRole;
 import model.Booking;
 import model.User;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +15,7 @@ public class BookingService {
     private static BookingService instance;
     private List<Booking> bookingList;
     private boolean isOutOfOrder;
+    private FileHandler fileHandler = new FileHandler();
 
     private BookingService() {
         this.bookingList = new ArrayList<>();
@@ -42,7 +44,14 @@ public class BookingService {
 
         Booking newBooking = new Booking(user, date, slot);
         bookingList.add(newBooking);
+
         // anropa FileHandler
+        try {
+            fileHandler.saveBookingToFile(newBooking);
+        } catch (IOException e) {
+            System.out.println("Could not save the booking to file: " + e.getMessage());
+        }
+
         return true;
 
     }
