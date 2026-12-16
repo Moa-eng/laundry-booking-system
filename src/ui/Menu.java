@@ -62,7 +62,7 @@ public class Menu {
 
                     break;
                 case "3":
-                    break;
+                    return;
                 default:
                     System.out.println("Invalid choice. Please enter 1, 2 or 3!");
             }
