@@ -1,4 +1,108 @@
 package service;
 
+import enums.TimeSlot;
+import enums.UserRole;
+import model.Booking;
+import model.User;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
 public class BookingService {
+
+    private static BookingService instance;
+    private List<Booking> bookingList;
+    private boolean isOutOfOrder;
+
+    private BookingService() {
+        this.bookingList = new ArrayList<>();
+        this.isOutOfOrder = false;
+    }
+
+    public static BookingService getInstance() {
+        if (instance == null) {
+            instance = new BookingService();
+        }
+        return instance;
+    }
+
+    public boolean createBooking(User user, LocalDate date, TimeSlot slot) {
+        if (isOutOfOrder) {
+            System.out.println("The laundryroom is out of order!");
+            return false;
+        }
+
+        for (Booking booking : bookingList) {
+            if (booking.getDate().equals(date) && booking.getSlot() == slot) {
+                System.out.println("This time is already booked!");
+                return false;
+            }
+        }
+
+        Booking newBooking = new Booking(user, date, slot);
+        bookingList.add(newBooking);
+        // anropa FileHandler
+        return true;
+
+    }
+
+    public boolean cancelBooking(User user, LocalDate date, TimeSlot slot) {
+        Booking toRemove = null;
+
+        for (Booking booking : bookingList) {
+            if (booking.getDate().equals(date) && booking.getSlot() == slot) {
+
+                if (booking.getUserId().getId().equals(user.getId()) || user.getRole() == UserRole.CARETAKER) {
+                    toRemove = booking;
+                    break;
+                } else {
+                    System.out.println("You can only cancel your own booking!");
+                    return false;
+                }
+            }
+        }
+
+        if (toRemove != null) {
+            bookingList.remove(toRemove);
+            // anropa FileHandler
+            System.out.println("The booking is canceled!");
+            return true;
+        }
+
+        System.out.println("No matching booking found!");
+        return false;
+    }
+
+    public void showAvailableSlots(LocalDate date) {
+        if (isOutOfOrder) {
+            System.out.println("NOTE: The laundry room is marked as out of service!");
+        }
+
+        System.out.println("Times for " + date + ":");
+        for (TimeSlot slot : TimeSlot.values()) {
+            boolean isBooked = false;
+            for (Booking booking : bookingList) {
+                if(booking.getDate().equals(date) && booking.getSlot() == slot) {
+                    isBooked = true;
+                    break;
+                }
+            }
+            System.out.println(slot + " - " + (isBooked ? "[BOOKED]" : "[VACANT]"));
+        }
+    }
+
+    public void setOutOfOrder (boolean outOfOrder) {
+        this.isOutOfOrder = outOfOrder;
+        System.out.println("The laundryrooms status is changed to: " + (outOfOrder ? "[OUT OF ORDER]" : "[IN USE]"));
+    }
+
+    public boolean isOutOfOrder() {
+        return isOutOfOrder;
+    }
+
+    public List<Booking> getBokingList() {
+        return bookingList;
+    }
+
 }
