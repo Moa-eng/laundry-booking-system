@@ -26,7 +26,7 @@ public class MenuActions {
             return;
         }
         while (true) {
-            System.out.print("Enter date (YYYY-MM-DD) or 0 to cancel");
+            System.out.println("Enter date (YYYY-MM-DD) or 0 to cancel");
             String input = scanner.nextLine().trim();
 
             if (input.equals("0")) {
@@ -48,14 +48,19 @@ public class MenuActions {
             }
 
             System.out.println("Showing available slots for: " + date);
-            BookingService.getInstance().showAvailableSlots(date);
-            TimeSlot selectedSlot = selectTimeSlot();
-            boolean bookingSuccessful = BookingService.getInstance()
-                    .createBooking(currentUser, date, selectedSlot);
-            if (bookingSuccessful) {
-                System.out.println("Booking successful! You have laundry room booked for: "
-                        + selectedSlot + " date " + input );
-                return;
+            BookingService.getInstance().showSlots(date);
+            while (true) {
+                TimeSlot selectedSlot = selectTimeSlot();
+                if(selectedSlot == null){
+                    break;
+                }
+                boolean bookingSuccessful = BookingService.getInstance()
+                        .createBooking(currentUser, date, selectedSlot);
+                if (bookingSuccessful) {
+                    System.out.println("Booking successful! You have laundry room booked for: "
+                            + selectedSlot + " date " + input);
+                    return;
+                }
             }
         }
     }
@@ -64,9 +69,12 @@ public class MenuActions {
         TimeSlot[] slots = TimeSlot.values();
 
         while(true) {
-            System.out.println("Enter your choice: ");
+            System.out.println("Enter your choice (or 0 to go back) ");
             try {
                 int choice = Integer.parseInt(scanner.nextLine().trim());
+                if(choice == 0) {
+                    return null;
+                }
                 if (choice >= 1 && choice <= slots.length) {
                     return slots[choice-1];
                 }

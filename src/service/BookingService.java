@@ -83,15 +83,18 @@ public class BookingService {
     }
 
     public boolean isSlotBooked(LocalDate date, TimeSlot slot) {
+        if(date == null || slot == null) {
+            return false;
+        }
         for (Booking booking : bookingList) {
-            if (booking.getDate().equals(date) && booking.getSlot() == slot) {
+            if (date.equals(booking.getDate()) && booking.getSlot() == slot) {
                 return true;
             }
         }
         return false;
     }
 
-    public void showAvailableSlots(LocalDate date) {
+    public void showSlots(LocalDate date) {
         if (isOutOfOrder) {
             System.out.println("NOTE: The laundry room is marked as out of service!");
         }

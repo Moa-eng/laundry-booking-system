@@ -63,7 +63,7 @@ public class Menu {
                     //menuActions.handleShowBookings();
                     break;
                 case "3":
-                    menuActions.reportProblem(); //menuActions.handleReportProblem();
+                    menuActions.reportProblem();
                     break;
                 case "0":
                     return;
