@@ -88,7 +88,6 @@ public class BookingService {
             System.out.println("NOTE: The laundry room is marked as out of service!");
         }
 
-        System.out.println("Times for " + date + ":");
         for (TimeSlot slot : TimeSlot.values()) {
             boolean isBooked = false;
             for (Booking booking : bookingList) {
@@ -110,8 +109,13 @@ public class BookingService {
         return isOutOfOrder;
     }
 
-    public List<Booking> getBokingList() {
-        return bookingList;
+
+    public void loadBookings(){
+        try {
+            this.bookingList = fileHandler.loadBookingFromFile(new UserService());
+        } catch (IOException e) {
+            System.out.println("Could not load bookings from file: " + e.getMessage());
+        }
     }
 
 }
