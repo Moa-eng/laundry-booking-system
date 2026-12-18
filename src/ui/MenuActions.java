@@ -54,6 +54,12 @@ public class MenuActions {
                 if(selectedSlot == null){
                     break;
                 }
+
+                if (BookingService.getInstance().isSlotBooked(date, selectedSlot)) {
+                    System.out.println("This slot is already booked! please choose another one.");
+                    continue;
+                }
+
                 boolean bookingSuccessful = BookingService.getInstance()
                         .createBooking(currentUser, date, selectedSlot);
                 if (bookingSuccessful) {
