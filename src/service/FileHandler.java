@@ -41,17 +41,15 @@ public class FileHandler {
 
             List<String> lines = Files.readAllLines(file);
 
-            /*
-            Lägg till detta när 'getUserById' är tillagd i UserService
 
             for (String line : lines) {
                 String[] parts = line.split(",");
                 if (parts.length == 3) {
-                    String userIdStr = parts[0];
+                    String userId = parts[0];
                     LocalDate date = LocalDate.parse(parts[1]);
                     TimeSlot slot = TimeSlot.valueOf(parts[2]);
 
-                    User user = userService.getUserById(userIdStr);
+                    User user = userService.getLoggedInUser(userId);
 
                     if (user != null) {
                         loadedBookings.add(new Booking(user, date, slot));
@@ -60,7 +58,7 @@ public class FileHandler {
             }
             return loadedBookings;
 
-            */
+
 
 
         }

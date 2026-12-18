@@ -21,12 +21,13 @@ public class UserService {
 
     }
 
-    public User getLoggedInUser() {
+    public User getLoggedInUser(String id) {
         return loggedInUser;
     }
 
     public boolean login(String id, String pin) {
-            if (users.containsKey(id) && users.get(id).getPin().equals(pin)) {
+        loggedInUser = null;
+        if (users.containsKey(id) && users.get(id).getPin().equals(pin)) {
                 loggedInUser = users.get(id);
                 return true;
             }
