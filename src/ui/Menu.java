@@ -14,7 +14,7 @@ public class Menu {
     private final MenuActions menuActions = new MenuActions(scanner, userService);
 
     public void selectRole() {
-        while(true) {
+        while (true) {
             System.out.println("\n--- Role Menu ---");
             System.out.println("1. Resident");
             System.out.println("2. Caretaker");
@@ -25,45 +25,18 @@ public class Menu {
 
             switch (choice) {
                 case "1":
-                    //Skapa metod av detta sen
-
-                    System.out.println("Enter apartment number:");
-                    String residentId = scanner.nextLine().trim();
-
-                    System.out.println("Enter password:");
-                    String residentPin = scanner.nextLine().trim();
-
-                    if (!userService.login(residentId, residentPin)) {
-                        System.out.println("Invalid username or password.");
-                    } else if (userService.getLoggedInUser().getRole() != UserRole.RESIDENT) {
-                        System.out.println("Access denied! Can only be accessed by residents.");
-                    } else {
-                        System.out.println("Login successful.");
+                    if (userService.handleLogIn(UserRole.RESIDENT)) {
                         showResidentMenu();
-                }
-
-                    break;
+                    }
                 case "2":
-                    System.out.println("Enter Caretaker ID:");
-                    String cartakerId = scanner.nextLine().trim();
-
-                    System.out.println("Enter password:");
-                    String cartakerPin = scanner.nextLine().trim();
-
-                    if (!userService.login(cartakerId, cartakerPin)) {
-                        System.out.println("Invalid username or password.");
-                    } else if (userService.getLoggedInUser().getRole() != UserRole.CARETAKER) {
-                        System.out.println("Access denied! Can only be accessed by the caretaker.");
-                    } else {
-                        System.out.println("Login successful.");
+                    if (userService.handleLogIn(UserRole.CARETAKER)) {
                         showCaretakerMenu();
                     }
-
-                    break;
-                case "3":
+                case "0":
                     return;
+
                 default:
-                    System.out.println("Invalid choice. Please enter 1, 2 or 3!");
+                    System.out.println("Invalid choice. Please enter 1, 2 or 0!");
             }
         }
     }
@@ -112,6 +85,7 @@ public class Menu {
                     //problemReportService.showProblemReport()
                     break;
                 case "2":
+                    //
                     System.out.println("Laundry room is marked \"Out of order\"");
                     break;
                 case "0":
