@@ -21,9 +21,9 @@ public class FileHandler {
 
     public void saveBookingToFile(Booking booking) throws IOException {
 
-        String line = booking.getUserId().getId() + ", "
-                + booking.getDate() + ", "
-                + booking.getSlot();
+        String line = booking.getUserId().getId() + ","
+                + booking.getDate() + ","
+                + booking.getSlot().name();
 
         Files.writeString(
                 file,
@@ -45,9 +45,9 @@ public class FileHandler {
             for (String line : lines) {
                 String[] parts = line.split(",");
                 if (parts.length == 3) {
-                    String userId = parts[0];
-                    LocalDate date = LocalDate.parse(parts[1]);
-                    TimeSlot slot = TimeSlot.valueOf(parts[2]);
+                    String userId = parts[0].trim();
+                    LocalDate date = LocalDate.parse(parts[1].trim());
+                    TimeSlot slot = TimeSlot.valueOf(parts[2].trim());
 
                     User user = userService.getUserById(userId);
 

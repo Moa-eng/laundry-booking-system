@@ -45,7 +45,6 @@ public class BookingService {
         Booking newBooking = new Booking(user, date, slot);
         bookingList.add(newBooking);
 
-        // anropa FileHandler
         try {
             fileHandler.saveBookingToFile(newBooking);
         } catch (IOException e) {
@@ -126,5 +125,34 @@ public void loadBookings() {
         System.out.println("Could not load bookings from file: " + e.getMessage());
     }
 }
+
+
+public void showBookings(User loggedInUser) {
+
+        if (loggedInUser == null) {
+            System.out.println("No user logged in!");
+        }
+
+        if (loggedInUser.getRole() == UserRole.CARETAKER) {
+            System.out.println("--- All bookings ---");
+            for (Booking booking : bookingList) {
+                System.out.println(booking.getDate() + " | " + booking.getSlot() + " | " + booking.getUserId());
+            }
+        } else {
+            System.out.println("--- My bookings ---");
+            boolean hasBookings = false;
+            for (Booking booking : bookingList) {
+                if (booking.getUserId().getId().equals(loggedInUser.getId())) {
+                    System.out.println(booking.getDate() + " | " + booking.getSlot());
+                    hasBookings = true;
+                }
+            }
+            if (!hasBookings) {
+                System.out.println("You have no bookings yet!");
+            }
+        }
+}
+
+
 
 }
