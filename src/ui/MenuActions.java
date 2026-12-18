@@ -18,18 +18,17 @@ public class MenuActions {
         this.userService = userService;
     }
 
-    public void handleBookLaundryRoom() {
-////        !!När funktionen för loggedInUser finns!!
-//        User currentUser = userService.getLoggedInUser();
-//        if(currentUser == null) {
-//            System.out.println("No one is currently logged in");
-//            return;
-//        }
+    public void handleBookingLaundryRoom() {
+        User currentUser = userService.getLoggedInUser();
+        if(currentUser == null) {
+            System.out.println("No one is currently logged in");
+            return;
+        }
         while (true) {
-            System.out.print("Enter date (YYYY-MM-DD) or 0 to cancel ");
+            System.out.print("Enter date (YYYY-MM-DD) or 0 to cancel");
             String input = scanner.nextLine().trim();
 
-            if(input.equals("0")) {
+            if (input.equals("0")) {
                 System.out.println("Booking cancelled");
                 return;
             }
@@ -49,26 +48,31 @@ public class MenuActions {
 
             System.out.println("Showing available slots for: " + date);
             BookingService.getInstance().showAvailableSlots(date);
-//// När logiken för våra enums är färdiga
-//            System.out.print("Choose a time slot (e.g. 06-10): ");
-//            String slotInput = scanner.nextLine().trim();
-//
-//            TimeSlot slot = TimeSlot.fromUserInput(slotInput);
-//            if (slot == null) {
-//                System.out.println("Invalid time slot. Please enter e.g. 06-10.");
-//                continue;
-//            }
-//
-//            bookingService.createBooking(currentUser, date, slot);
-            System.out.print("Choose a time slot: ");
-            String slotInput = scanner.nextLine().trim();
-
-            try {
-                TimeSlot slot = TimeSlot.valueOf(slotInput);
-                BookingService.getInstance().createBooking(userService.getLoggedInUser(), date, slot);
+            TimeSlot selectedSlot = selectTimeSlot();
+            boolean bookingSuccessful = BookingService.getInstance()
+                    .createBooking(currentUser, date, selectedSlot);
+            if (bookingSuccessful) {
+                System.out.println("Booking successful! You have laundry room booked for: "
+                        + selectedSlot + " date " + input );
                 return;
-            } catch (IllegalArgumentException e) {
-                System.out.println("Invalid time slot. Please try again.");
+            }
+        }
+    }
+
+    private TimeSlot selectTimeSlot() {
+        TimeSlot[] slots = TimeSlot.values();
+
+        while(true) {
+            System.out.println("Enter your choice: ");
+            try {
+                int choice = Integer.parseInt(scanner.nextLine().trim());
+                if (choice >= 1 && choice <= slots.length) {
+                    return slots[choice-1];
+                }
+                System.out.println("Invalid time slot!");
+
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid number!");
             }
         }
     }

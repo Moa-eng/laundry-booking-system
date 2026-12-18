@@ -53,7 +53,7 @@ public class Menu {
 
             switch (residentChoice) {
                 case "1":
-                    menuActions.handleBookLaundryRoom();
+                    menuActions.handleBookingLaundryRoom();
                     break;
                 case "2":
                     //menuActions.handleShowBookings();
