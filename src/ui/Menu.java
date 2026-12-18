@@ -2,6 +2,7 @@ package ui;
 
 import enums.TimeSlot;
 import enums.UserRole;
+import model.Booking;
 import service.BookingService;
 import service.ProblemReportService;
 import service.UserService;
@@ -15,6 +16,7 @@ public class Menu {
     private final MenuActions menuActions = new MenuActions(scanner, userService);
 
     public void selectRole() {
+        BookingService.getInstance().loadBookings();
         while (true) {
             System.out.println("\n--- Role Menu ---");
             System.out.println("1. Resident");
@@ -60,7 +62,7 @@ public class Menu {
                     menuActions.handleBookingLaundryRoom();
                     break;
                 case "2":
-                    //menuActions.handleShowBookings();
+                    BookingService.getInstance().showBookings(userService.getLoggedInUser());
                     break;
                 case "3":
                     menuActions.reportProblem();
