@@ -3,6 +3,7 @@ package ui;
 import enums.TimeSlot;
 import model.User;
 import service.BookingService;
+import service.ProblemReportService;
 import service.UserService;
 
 import java.time.LocalDate;
@@ -72,4 +73,18 @@ public class MenuActions {
             }
         }
     }
-}
+
+    public void reportProblem() {
+        User user = userService.getLoggedInUser();
+
+        System.out.println("Please describe your problem: ");
+        String description = scanner.nextLine();
+        System.out.println("\nReporting to caretaker...");
+        ProblemReportService.addProblemReport(user, description);
+
+        System.out.println("Your report has been sent to the caretaker.");
+        System.out.println("Problem: " + description);
+        System.out.println("Signed by: " + "Resident: " + user.getId() + ", " + LocalDate.now());
+        }
+    }
+
