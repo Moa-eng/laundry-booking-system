@@ -21,7 +21,7 @@ public class UserService {
 
     }
 
-    public User getLoggedInUser(String id) {
+    public User getLoggedInUser() {
         return loggedInUser;
     }
 
@@ -32,6 +32,10 @@ public class UserService {
                 return true;
             }
         return false;
+    }
+
+    public User getUserById(String id) {
+        return users.get(id);
     }
 
 }
