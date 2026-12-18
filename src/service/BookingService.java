@@ -71,7 +71,6 @@ public class BookingService {
                 }
             }
         }
-
         if (toRemove != null) {
             bookingList.remove(toRemove);
             // anropa FileHandler
@@ -83,39 +82,46 @@ public class BookingService {
         return false;
     }
 
+    public boolean isSlotBooked(LocalDate date, TimeSlot slot) {
+        for (Booking booking : bookingList) {
+            if (booking.getDate().equals(date) && booking.getSlot() == slot) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void showAvailableSlots(LocalDate date) {
         if (isOutOfOrder) {
             System.out.println("NOTE: The laundry room is marked as out of service!");
         }
 
-        for (TimeSlot slot : TimeSlot.values()) {
-            boolean isBooked = false;
-            for (Booking booking : bookingList) {
-                if(booking.getDate().equals(date) && booking.getSlot() == slot) {
-                    isBooked = true;
-                    break;
-                }
-            }
-            System.out.println(slot + " - " + (isBooked ? "[BOOKED]" : "[VACANT]"));
+        System.out.println("\nChoose a time slot");
+        TimeSlot[] slots = TimeSlot.values();
+
+        for (int i = 0; i < slots.length; i++) {
+            TimeSlot slot = slots[i];
+            String status = isSlotBooked(date, slot) ? "[BOOKED]" : "[VACANT]";
+            System.out.println((i + 1) + ". " + slot + " " + status);
         }
     }
 
-    public void setOutOfOrder (boolean outOfOrder) {
-        this.isOutOfOrder = outOfOrder;
-        System.out.println("The laundryrooms status is changed to: " + (outOfOrder ? "[OUT OF ORDER]" : "[IN USE]"));
-    }
+public void setOutOfOrder(boolean outOfOrder) {
+    this.isOutOfOrder = outOfOrder;
+    System.out.println("The laundryrooms status is changed to: " + (outOfOrder ? "[OUT OF ORDER]" : "[IN USE]"));
+}
 
-    public boolean isOutOfOrder() {
-        return isOutOfOrder;
-    }
+public boolean isOutOfOrder() {
+    return isOutOfOrder;
+}
 
 
-    public void loadBookings(){
-        try {
-            this.bookingList = fileHandler.loadBookingFromFile(new UserService());
-        } catch (IOException e) {
-            System.out.println("Could not load bookings from file: " + e.getMessage());
-        }
+public void loadBookings() {
+    try {
+        this.bookingList = fileHandler.loadBookingFromFile(new UserService());
+    } catch (IOException e) {
+        System.out.println("Could not load bookings from file: " + e.getMessage());
     }
+}
 
 }
