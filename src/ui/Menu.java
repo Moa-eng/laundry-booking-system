@@ -3,6 +3,7 @@ package ui;
 import enums.TimeSlot;
 import enums.UserRole;
 import service.BookingService;
+import service.ProblemReportService;
 import service.UserService;
 
 import java.util.Scanner;
@@ -59,7 +60,7 @@ public class Menu {
                     //menuActions.handleShowBookings();
                     break;
                 case "3":
-                    //menuActions.handleReportProblem();
+                    menuActions.reportProblem(); //menuActions.handleReportProblem();
                     break;
                 case "0":
                     return;
@@ -82,7 +83,7 @@ public class Menu {
 
             switch (caretakerChoice) {
                 case "1":
-                    //problemReportService.showProblemReport()
+                    ProblemReportService.showAllProblemReports();
                     break;
                 case "2":
                     //
