@@ -28,15 +28,18 @@ public class Menu {
                     if (userService.handleLogIn(UserRole.RESIDENT)) {
                         showResidentMenu();
                     }
+                    break;
                 case "2":
                     if (userService.handleLogIn(UserRole.CARETAKER)) {
                         showCaretakerMenu();
                     }
+                    break;
                 case "0":
                     return;
 
                 default:
                     System.out.println("Invalid choice. Please enter 1, 2 or 0!");
+                    break;
             }
         }
     }
@@ -75,7 +78,7 @@ public class Menu {
             System.out.println("\n--- Caretaker Menu ---");
             System.out.println("1. Show problem reports");
             System.out.println("2. Mark laundry room as \"Out of order\"");
-            System.out.println("0. Back to Caretaker Menu");
+            System.out.println("0. Back to Role Menu");
 
 
             String caretakerChoice = scanner.nextLine().toLowerCase().trim();
