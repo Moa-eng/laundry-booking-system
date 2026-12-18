@@ -109,8 +109,13 @@ public class BookingService {
         return isOutOfOrder;
     }
 
-    public List<Booking> getBokingList() {
-        return bookingList;
+
+    public void loadBookings(){
+        try {
+            this.bookingList = fileHandler.loadBookingFromFile(new UserService());
+        } catch (IOException e) {
+            System.out.println("Could not load bookings from file: " + e.getMessage());
+        }
     }
 
 }
