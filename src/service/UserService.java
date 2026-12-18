@@ -61,5 +61,9 @@ public class UserService {
         System.out.println("Login successful!");
         return true;
     }
+    public User getUserById(String id) {
+        return users.get(id);
+    }
+
 }
 
