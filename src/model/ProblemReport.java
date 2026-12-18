@@ -46,4 +46,12 @@ public class ProblemReport {
     public void setResolved(boolean resolved) {
         this.resolved = resolved;
     }
+
+    @Override
+    public String toString() {
+        return "Reported problem: " + description +
+                "\nResident: " + userId.getId() +
+                "\nDate: " + date +
+                "\nStatus: " + (resolved ? "Resolved" : "Unresolved");
+    }
 }
