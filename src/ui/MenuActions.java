@@ -21,7 +21,7 @@ public class MenuActions {
 
     public void handleBookingLaundryRoom() {
         User currentUser = userService.getLoggedInUser();
-        if(currentUser == null) {
+        if (currentUser == null) {
             System.out.println("No one is currently logged in");
             return;
         }
@@ -51,7 +51,7 @@ public class MenuActions {
             BookingService.getInstance().showSlots(date);
             while (true) {
                 TimeSlot selectedSlot = selectTimeSlot();
-                if(selectedSlot == null){
+                if (selectedSlot == null) {
                     break;
                 }
                 boolean bookingSuccessful = BookingService.getInstance()
@@ -68,15 +68,15 @@ public class MenuActions {
     private TimeSlot selectTimeSlot() {
         TimeSlot[] slots = TimeSlot.values();
 
-        while(true) {
+        while (true) {
             System.out.println("Enter your choice (or 0 to go back) ");
             try {
                 int choice = Integer.parseInt(scanner.nextLine().trim());
-                if(choice == 0) {
+                if (choice == 0) {
                     return null;
                 }
                 if (choice >= 1 && choice <= slots.length) {
-                    return slots[choice-1];
+                    return slots[choice - 1];
                 }
                 System.out.println("Invalid time slot!");
 
@@ -97,6 +97,28 @@ public class MenuActions {
         System.out.println("Your report has been sent to the caretaker.");
         System.out.println("Problem: " + description);
         System.out.println("Signed by: " + "Resident: " + user.getId() + ", " + LocalDate.now());
+    }
+
+    public void changeLaundryRoomStatus() {
+        BookingService bookingService = BookingService.getInstance();
+
+        if (!bookingService.isOutOfOrder()) {
+            System.out.println("Do you want to mark the laundry room as out of order? Enter yes/no");
+        } else {
+            System.out.println("The laundry room is out of order. Make it available? Enter yes/no");
+        }
+
+        String answer = scanner.nextLine().trim();
+
+        if (answer.equalsIgnoreCase("Yes")) {
+            bookingService.setOutOfOrder(!bookingService.isOutOfOrder());
+        } else if (answer.equalsIgnoreCase("No")) {
+            System.out.println("No changes made. The laundry room is still "
+                    + (bookingService.isOutOfOrder() ? "[OUT OF ORDER]" : "[IN USE]"));
+        } else {
+            System.out.println("Invalid answer. Please enter yes or no.");
         }
     }
+}
+
 
