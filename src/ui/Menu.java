@@ -91,13 +91,12 @@ public class Menu {
                     ProblemReportService.showAllProblemReports();
                     break;
                 case "2":
-                    //
-                    System.out.println("Laundry room is marked \"Out of order\"");
+                    menuActions.changeLaundryRoomStatus();
                     break;
                 case "0":
                     return;
                 default:
-                    System.out.println("Invalig choice. Please enter 1, 2 or 0.");
+                    System.out.println("Invalid choice. Please enter 1, 2 or 0.");
                     break;
             }
         }
