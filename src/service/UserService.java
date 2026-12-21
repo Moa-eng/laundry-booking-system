@@ -39,20 +39,41 @@ public class UserService {
     }
 
     public boolean handleLogIn(UserRole selectedRole) {
-        if(selectedRole == UserRole.RESIDENT) {
-            System.out.println("Enter apartment number: ");
-        } else {
-            System.out.println("Enter caretaker ID: ");
-        }
-        String id = scanner.nextLine().trim();
+        String id;
+        while (true) {
+            if (selectedRole == UserRole.RESIDENT) {
+                System.out.println("Enter apartment number (or 0 to go back): ");
+            } else {
+                System.out.println("Enter caretaker ID (or 0 to go back): ");
+            }
+            id = scanner.nextLine().trim();
 
-        System.out.println("Enter password: ");
-        String pin = scanner.nextLine().trim();
+            if (id.equals("0")) {
+                return false;
+            }
 
-        if(!logIn(id, pin)) {
-            System.out.println("Invalid username or password.");
-            return false;
+            if (!users.containsKey(id)) {
+                System.out.println("Invalid user ID, try again!");
+            } else {
+                break;
+            }
         }
+
+        while (true) {
+            System.out.println("Enter password (or 0 to go back): ");
+            String pin = scanner.nextLine().trim();
+
+            if (pin.equals("0")) {
+                return false;
+            }
+
+            if (!logIn(id, pin)) {
+                System.out.println("Invalid password, try again!");
+            } else  {
+                break;
+            }
+        }
+
         if (getLoggedInUser().getRole() != selectedRole) {
             loggedInUser = null;
             System.out.println("Access denied!");
