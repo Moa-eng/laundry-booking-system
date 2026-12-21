@@ -85,6 +85,7 @@ public class Menu {
             System.out.println("\n--- Caretaker Menu ---");
             System.out.println("1. Show problem reports");
             System.out.println("2. Mark laundry room as \"Out of order\"");
+            System.out.println("3. Show residents bookings");
             System.out.println("0. Back to Role Menu");
 
 
@@ -97,10 +98,13 @@ public class Menu {
                 case "2":
                     menuActions.changeLaundryRoomStatus();
                     break;
+                case "3":
+                    BookingService.getInstance().showBookings(userService.getLoggedInUser());
+                    break;
                 case "0":
                     return;
                 default:
-                    System.out.println("Invalid choice. Please enter 1, 2 or 0.");
+                    System.out.println("Invalid choice. Please enter 1, 2, 3 or 0.");
                     break;
             }
         }
