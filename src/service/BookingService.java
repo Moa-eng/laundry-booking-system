@@ -162,7 +162,7 @@ public class BookingService {
         if (loggedInUser.getRole() == UserRole.CARETAKER) {
             System.out.println("--- All bookings ---");
             for (Booking booking : bookingList) {
-                System.out.println(booking.getDate() + " | " + booking.getSlot() + " | " + booking.getUserId());
+                System.out.println(booking.getDate() + " | " + booking.getSlot() + " | " + booking.getUserId().getId());
             }
             return;
         }
