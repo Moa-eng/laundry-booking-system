@@ -5,24 +5,51 @@ import model.User;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Scanner;
+
 
 public class ProblemReportService {
     private static final ArrayList<ProblemReport> problemReports = new ArrayList<>();
+    static Scanner scanner = new Scanner(System.in);
 
     public static void addProblemReport(User user, String description) {
-    ProblemReport report =  new ProblemReport(user, description, LocalDate.now(), false);
-    problemReports.add(report);
+        ProblemReport report = new ProblemReport(user, description, LocalDate.now(), false);
+        problemReports.add(report);
     }
 
     public static void showAllProblemReports() {
-        if(problemReports.isEmpty()) {
+        if (problemReports.isEmpty()) {
             System.out.println("No faults have been reported.");
             return;
         }
+
+        int number = 1;
         for (ProblemReport report : problemReports) {
-        System.out.println(report);
-        System.out.println("--------------------"); //avdelare
+            System.out.println("No." + number + "\n" + report);
+            System.out.println("--------------------");
+            number++;
         }
+
+        markProblemReport();
     }
 
+    public static void markProblemReport() {
+        System.out.println("Which report do you want to mark as resolved? Enter a number.");
+        int reportNo = Integer.parseInt(scanner.nextLine());
+        ProblemReport report = problemReports.get(reportNo - 1);
+
+        if (!report.isResolved()) {
+            System.out.println("Do you want to mark as resolved? Enter yes/no.");
+            String answer = scanner.nextLine().trim();
+
+            if (answer.equalsIgnoreCase("yes")) {
+                report.setResolved(true);
+                System.out.println("Report no." + reportNo + " marked as resolved.");
+            } else {
+                System.out.println("No changes made.");
+            }
+        } else {
+            System.out.println("This report is already resolved.");
+        }
+    }
 }
