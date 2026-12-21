@@ -1,6 +1,7 @@
 package ui;
 
 import enums.TimeSlot;
+import model.Booking;
 import model.User;
 import service.BookingService;
 import service.ProblemReportService;
@@ -8,6 +9,7 @@ import service.UserService;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.List;
 import java.util.Scanner;
 
 public class MenuActions {
@@ -56,7 +58,7 @@ public class MenuActions {
                 }
 
                 if (BookingService.getInstance().isSlotBooked(date, selectedSlot)) {
-                    System.out.println("This slot is already booked! please choose another one.");
+                    System.out.println("This slot is already booked! Please choose another one.");
                     continue;
                 }
 
@@ -70,6 +72,61 @@ public class MenuActions {
             }
         }
     }
+
+    public void handleCancelBooking() {
+        User currentUser = userService.getLoggedInUser();
+        if (currentUser == null) {
+            System.out.println("No one is currently logged in");
+            return;
+        }
+
+        BookingService bookingService = BookingService.getInstance();
+
+        while (true) {
+            List<Booking> bookings = bookingService.getBookingsForUser(currentUser);
+            if (bookings.isEmpty()) {
+                System.out.println("You have no bookings to cancel.");
+                return;
+            }
+
+            System.out.println("\n--- Select a booking to cancel ---");
+            for (int i = 0; i < bookings.size(); i++) {
+                Booking b = bookings.get(i);
+                System.out.println((i + 1) + ". " + b.getDate() + " | " + b.getSlot());
+            }
+            System.out.println("Enter the number of the booking to cancel (or 0 to abort):");
+
+            String input = scanner.nextLine().trim();
+            if (input.equals("0")) {
+                System.out.println("Cancellation aborted");
+                return;
+            }
+
+            int choice;
+            try {
+                choice = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Wrong input. Please enter a number from the list or 0 to abort.");
+                continue;
+            }
+
+            if (choice < 1 || choice > bookings.size()) {
+                System.out.println("Invalid choice. Pick between 1 and " + bookings.size() + ".");
+                continue;
+            }
+
+            Booking selected = bookings.get(choice - 1);
+            boolean cancelled = bookingService.cancelBooking(
+                    currentUser,
+                    selected.getDate(),
+                    selected.getSlot()
+            );
+            if (cancelled) {
+                return;
+            }
+        }
+    }
+
 
     private TimeSlot selectTimeSlot() {
         TimeSlot[] slots = TimeSlot.values();
