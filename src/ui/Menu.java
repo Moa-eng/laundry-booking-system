@@ -16,7 +16,7 @@ public class Menu {
     private final MenuActions menuActions = new MenuActions(scanner, userService);
 
     public void selectRole() {
-        BookingService.getInstance().loadBookings();
+        BookingService.getInstance().loadBookings(userService);
         while (true) {
             System.out.println("\n--- Role Menu ---");
             System.out.println("1. Resident");
@@ -52,7 +52,8 @@ public class Menu {
             System.out.println("\n--- Resident Menu ---");
             System.out.println("1. Book laundryroom");
             System.out.println("2. Show bookings");
-            System.out.println("3. Report a problem");
+            System.out.println("3. Cancel booking");
+            System.out.println("4. Report a problem");
             System.out.println("0. Back to Role Menu");
 
             String residentChoice = scanner.nextLine().toLowerCase().trim();
@@ -65,6 +66,9 @@ public class Menu {
                     BookingService.getInstance().showBookings(userService.getLoggedInUser());
                     break;
                 case "3":
+                    menuActions.handleCancelBooking();
+                    break;
+                case "4":
                     menuActions.reportProblem();
                     break;
                 case "0":

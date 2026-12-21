@@ -28,6 +28,22 @@ public class BookingService {
         }
         return instance;
     }
+    public List<Booking> getBookingsForUser(User loggedInUser) {
+        if (loggedInUser == null) {
+            return List.of();
+        }
+        if (loggedInUser.getRole() == UserRole.CARETAKER) {
+            return List.copyOf(bookingList);
+        }
+        List<Booking> userBookings = new ArrayList<>();
+        for (Booking booking : bookingList) {
+            User owner = booking.getUserId();
+            if (owner != null && owner.getId() != null && owner.getId().equals(loggedInUser.getId())) {
+                userBookings.add(booking);
+            }
+        }
+        return userBookings;
+    }
 
     public boolean createBooking(User user, LocalDate date, TimeSlot slot) {
         if (isOutOfOrder) {
@@ -52,37 +68,43 @@ public class BookingService {
         }
 
         return true;
-
     }
 
     public boolean cancelBooking(User user, LocalDate date, TimeSlot slot) {
-        Booking toRemove = null;
+        if (user == null || date == null || slot == null) {
+            System.out.println("Invalid cancellation request");
+            return false;
+        }
 
+        Booking match = null;
         for (Booking booking : bookingList) {
-            if (booking.getDate().equals(date) && booking.getSlot() == slot) {
-
-                if (booking.getUserId().getId().equals(user.getId()) || user.getRole() == UserRole.CARETAKER) {
-                    toRemove = booking;
-                    break;
-                } else {
-                    System.out.println("You can only cancel your own booking!");
-                    return false;
-                }
+            if (date.equals(booking.getDate()) && booking.getSlot() == slot) {
+                match = booking;
+                break;
             }
         }
-        if (toRemove != null) {
-            bookingList.remove(toRemove);
-            // anropa FileHandler
-            System.out.println("The booking is canceled!");
-            return true;
+        if (match == null) {
+            System.out.println("No matching booking found");
+            return false;
+        }
+        User owner = match.getUserId();
+        boolean isOwner = owner != null
+                && owner.getId() != null
+                && owner.getId().equals(user.getId());
+
+        if (!isOwner && user.getRole() != UserRole.CARETAKER) {
+            System.out.println("You can only cancel your own bookings!");
+            return false;
         }
 
-        System.out.println("No matching booking found!");
-        return false;
+        bookingList.remove(match);
+        // anropa FileHandler här
+        System.out.println("The booking: " + date + " | " + slot + " is canceled");
+        return true;
     }
 
     public boolean isSlotBooked(LocalDate date, TimeSlot slot) {
-        if(date == null || slot == null) {
+        if (date == null || slot == null) {
             return false;
         }
         for (Booking booking : bookingList) {
@@ -108,29 +130,33 @@ public class BookingService {
         }
     }
 
-public void setOutOfOrder(boolean outOfOrder) {
-    this.isOutOfOrder = outOfOrder;
-    System.out.println("The laundryrooms status is changed to: " + (outOfOrder ? "[OUT OF ORDER]" : "[IN USE]"));
-}
-
-public boolean isOutOfOrder() {
-    return isOutOfOrder;
-}
-
-
-public void loadBookings() {
-    try {
-        this.bookingList = fileHandler.loadBookingFromFile(new UserService());
-    } catch (IOException e) {
-        System.out.println("Could not load bookings from file: " + e.getMessage());
+    public void setOutOfOrder(boolean outOfOrder) {
+        this.isOutOfOrder = outOfOrder;
+        System.out.println("The laundryrooms status is changed to: " + (outOfOrder ? "[OUT OF ORDER]" : "[IN USE]"));
     }
-}
+
+    public boolean isOutOfOrder() {
+        return isOutOfOrder;
+    }
 
 
-public void showBookings(User loggedInUser) {
+    public void loadBookings(UserService userService) {
+        try {
+            List<Booking> loaded = fileHandler.loadBookingFromFile(userService);
+            if(loaded !=null ) {
+                this.bookingList = new ArrayList<>(loaded);
+            }
+        } catch (IOException e) {
+            System.out.println("Could not load bookings from file: " + e.getMessage());
+        }
+    }
+
+
+    public void showBookings(User loggedInUser) {
 
         if (loggedInUser == null) {
             System.out.println("No user logged in!");
+            return;
         }
 
         if (loggedInUser.getRole() == UserRole.CARETAKER) {
@@ -138,21 +164,19 @@ public void showBookings(User loggedInUser) {
             for (Booking booking : bookingList) {
                 System.out.println(booking.getDate() + " | " + booking.getSlot() + " | " + booking.getUserId());
             }
-        } else {
-            System.out.println("--- My bookings ---");
-            boolean hasBookings = false;
-            for (Booking booking : bookingList) {
-                if (booking.getUserId().getId().equals(loggedInUser.getId())) {
-                    System.out.println(booking.getDate() + " | " + booking.getSlot());
-                    hasBookings = true;
-                }
-            }
-            if (!hasBookings) {
-                System.out.println("You have no bookings yet!");
+            return;
+        }
+        System.out.println("--- My bookings ---");
+        boolean hasBookings = false;
+        for (Booking booking : bookingList) {
+            User owner = booking.getUserId();
+            if (owner != null && owner.getId() != null && owner.getId().equals(loggedInUser.getId())) {
+                System.out.println(booking.getDate() + " | " + booking.getSlot());
+                hasBookings = true;
             }
         }
-}
-
-
-
+        if (!hasBookings) {
+            System.out.println("You have no bookings yet!");
+        }
+    }
 }
