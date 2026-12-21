@@ -15,6 +15,7 @@ import java.util.Scanner;
 public class MenuActions {
     private final Scanner scanner;
     private final UserService userService;
+    BookingService bookingService = BookingService.getInstance();
 
     public MenuActions(Scanner scanner, UserService userService) {
         this.scanner = scanner;
@@ -23,8 +24,8 @@ public class MenuActions {
 
     public void handleBookingLaundryRoom() {
         User currentUser = userService.getLoggedInUser();
-        if (currentUser == null) {
-            System.out.println("No one is currently logged in");
+        if (bookingService.isOutOfOrder()) {
+            System.out.println("NOTE: The laundry room is out of order!");
             return;
         }
         while (true) {
@@ -50,19 +51,19 @@ public class MenuActions {
             }
 
             System.out.println("Showing available slots for: " + date);
-            BookingService.getInstance().showSlots(date);
+            bookingService.showSlots(date);
             while (true) {
                 TimeSlot selectedSlot = selectTimeSlot();
                 if (selectedSlot == null) {
                     break;
                 }
 
-                if (BookingService.getInstance().isSlotBooked(date, selectedSlot)) {
+                if (bookingService.isSlotBooked(date, selectedSlot)) {
                     System.out.println("This slot is already booked! Please choose another one.");
                     continue;
                 }
 
-                boolean bookingSuccessful = BookingService.getInstance()
+                boolean bookingSuccessful = bookingService
                         .createBooking(currentUser, date, selectedSlot);
                 if (bookingSuccessful) {
                     System.out.println("Booking successful! You have laundry room booked for: "
@@ -75,12 +76,6 @@ public class MenuActions {
 
     public void handleCancelBooking() {
         User currentUser = userService.getLoggedInUser();
-        if (currentUser == null) {
-            System.out.println("No one is currently logged in");
-            return;
-        }
-
-        BookingService bookingService = BookingService.getInstance();
 
         while (true) {
             List<Booking> bookings = bookingService.getBookingsForUser(currentUser);
@@ -163,7 +158,6 @@ public class MenuActions {
     }
 
     public void changeLaundryRoomStatus() {
-        BookingService bookingService = BookingService.getInstance();
 
         if (!bookingService.isOutOfOrder()) {
             System.out.println("Do you want to mark the laundry room as out of order? Enter yes/no");

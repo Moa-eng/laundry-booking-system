@@ -29,13 +29,12 @@ public class ProblemReportService {
             System.out.println("--------------------");
             number++;
         }
-
-        markProblemReport();
     }
 
     public static void markProblemReport() {
+        showAllProblemReports();
         System.out.println("Which report do you want to mark as resolved? Enter a number.");
-        int reportNo = Integer.parseInt(scanner.nextLine());
+        int reportNo = Integer.parseInt(scanner.nextLine().trim());
         ProblemReport report = problemReports.get(reportNo - 1);
 
         if (!report.isResolved()) {
@@ -45,8 +44,10 @@ public class ProblemReportService {
             if (answer.equalsIgnoreCase("yes")) {
                 report.setResolved(true);
                 System.out.println("Report no." + reportNo + " marked as resolved.");
+            } else if (answer.equalsIgnoreCase("no")){
+                System.out.println("No changes made");
             } else {
-                System.out.println("No changes made.");
+                System.out.println("Wrong input, please try again.");
             }
         } else {
             System.out.println("This report is already resolved.");

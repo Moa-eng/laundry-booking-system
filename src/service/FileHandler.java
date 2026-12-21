@@ -23,13 +23,29 @@ public class FileHandler {
 
         String line = booking.getUserId().getId() + ","
                 + booking.getDate() + ","
-                + booking.getSlot().name();
+                + booking.getSlot().getText();
 
         Files.writeString(
                 file,
                 line + "\n",
                 StandardOpenOption.CREATE,
                 StandardOpenOption.APPEND);
+    }
+
+    public void updateFile(List<Booking> bookings) throws IOException{
+        List<String> lines = new ArrayList<>();
+        for(Booking booking : bookings) {
+            String line = booking.getUserId().getId() + ","
+                    + booking.getDate() + ","
+                    +booking.getSlot().getText();
+            lines.add(line);
+        }
+        Files.write(
+                file,
+                lines,
+                StandardOpenOption.CREATE,
+                StandardOpenOption.TRUNCATE_EXISTING
+        );
     }
 
         public List<Booking> loadBookingFromFile(UserService userService) throws IOException {
@@ -58,10 +74,5 @@ public class FileHandler {
             }
             return loadedBookings;
 
-
-
-
         }
-
-
 }

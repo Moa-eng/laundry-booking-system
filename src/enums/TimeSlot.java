@@ -12,6 +12,10 @@ public enum TimeSlot {
         this.text = text;
     }
 
+    public String getText() {
+        return text;
+    }
+
     @Override
     public String toString() {
         return this.text;

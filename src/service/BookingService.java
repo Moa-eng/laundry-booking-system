@@ -46,10 +46,6 @@ public class BookingService {
     }
 
     public boolean createBooking(User user, LocalDate date, TimeSlot slot) {
-        if (isOutOfOrder) {
-            System.out.println("The laundryroom is out of order!");
-            return false;
-        }
 
         for (Booking booking : bookingList) {
             if (booking.getDate().equals(date) && booking.getSlot() == slot) {
@@ -98,7 +94,11 @@ public class BookingService {
         }
 
         bookingList.remove(match);
-        // anropa FileHandler här
+        try {
+            fileHandler.updateFile(bookingList);
+        } catch (IOException e) {
+            System.out.println("Could not update booking file" + e.getMessage());
+        }
         System.out.println("The booking: " + date + " | " + slot + " is canceled");
         return true;
     }
@@ -116,9 +116,6 @@ public class BookingService {
     }
 
     public void showSlots(LocalDate date) {
-        if (isOutOfOrder) {
-            System.out.println("NOTE: The laundry room is marked as out of service!");
-        }
 
         System.out.println("\nChoose a time slot");
         TimeSlot[] slots = TimeSlot.values();
@@ -153,11 +150,6 @@ public class BookingService {
 
 
     public void showBookings(User loggedInUser) {
-
-        if (loggedInUser == null) {
-            System.out.println("No user logged in!");
-            return;
-        }
 
         if (loggedInUser.getRole() == UserRole.CARETAKER) {
             System.out.println("--- All bookings ---");
