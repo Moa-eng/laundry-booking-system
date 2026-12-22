@@ -10,7 +10,7 @@ import java.util.Scanner;
 public class Menu {
 
     private final Scanner scanner = new Scanner(System.in);
-    private final UserService userService = new UserService();
+    private final UserService userService = new UserService(scanner);
     private final MenuActions menuActions = new MenuActions(scanner, userService);
 
     public void welcomeMenu(){
@@ -106,7 +106,7 @@ public class Menu {
                     menuActions.changeLaundryRoomStatus();
                     break;
                 case "3":
-                    ProblemReportService.markProblemReport();
+                    ProblemReportService.markProblemReport(scanner);
                     break;
                 case "4":
                     BookingService.getInstance().showBookings(userService.getLoggedInUser());
