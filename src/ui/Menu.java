@@ -13,6 +13,14 @@ public class Menu {
     private final UserService userService = new UserService();
     private final MenuActions menuActions = new MenuActions(scanner, userService);
 
+    public void welcomeMenu(){
+        System.out.println("=========================================");
+        System.out.println("      WELCOME TO THE LAUNDRY ROOM");
+        System.out.println("=========================================");
+        System.out.println("Opening hours: 06:00 - 22:00 (Every day)");
+        System.out.println("-----------------------------------------");
+    }
+
     public void selectRole() {
         BookingService.getInstance().loadBookings(userService);
         while (true) {
