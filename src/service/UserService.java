@@ -10,7 +10,6 @@ public class UserService {
     private HashMap<String, User> users = new HashMap<>();
     private User loggedInUser;
     private final Scanner scanner = new Scanner(System.in);
-    UserRole userRole;
 
     public UserService() {
         addUser(new User("1001", "1234", UserRole.RESIDENT));
@@ -31,7 +30,7 @@ public class UserService {
 
     public boolean logIn(String id, String pin) {
         loggedInUser = null;
-        if(users.containsKey(id) && users.get(id).getPin().equals(pin)) {
+        if (users.containsKey(id) && users.get(id).getPin().equals(pin)) {
             loggedInUser = users.get(id);
             return true;
         }
@@ -59,19 +58,8 @@ public class UserService {
             }
         }
 
-        while (true) {
-            System.out.println("Enter password (or 0 to go back): ");
-            String pin = scanner.nextLine().trim();
-
-            if (pin.equals("0")) {
-                return false;
-            }
-
-            if (!logIn(id, pin)) {
-                System.out.println("Invalid password, try again!");
-            } else  {
-                break;
-            }
+        if (!enterPassword(id)) {
+            return false;
         }
 
         if (getLoggedInUser().getRole() != selectedRole) {
@@ -82,6 +70,24 @@ public class UserService {
         System.out.println("Login successful!");
         return true;
     }
+
+    private boolean enterPassword(String id) {
+        while (true) {
+            System.out.println("Enter password (or 0 to go back): ");
+            String pin = scanner.nextLine().trim();
+
+            if (pin.equals("0")) {
+                return false;
+            }
+
+            if (!logIn(id, pin)) {
+                System.out.println("Invalid password, try again!");
+            } else {
+                return true;
+            }
+        }
+    }
+
     public User getUserById(String id) {
         return users.get(id);
     }
