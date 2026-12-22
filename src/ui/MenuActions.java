@@ -30,7 +30,7 @@ public class MenuActions {
             return;
         }
         while (true) {
-            LocalDate date = selectDate();
+            LocalDate date = selectDate(scanner);
             if (date == null) {
                 return;
             }
@@ -71,7 +71,7 @@ public class MenuActions {
 
     private boolean bookSlot(User currentUser, LocalDate date) {
         while (true) {
-            TimeSlot selectedSlot = selectTimeSlot();
+            TimeSlot selectedSlot = selectTimeSlot(scanner);
             if (selectedSlot == null) {
                 return false;
             }
@@ -102,7 +102,7 @@ public class MenuActions {
                 return;
             }
 
-            Booking selected = selectBooking(bookings);
+            Booking selected = selectBooking(bookings, scanner);
             if (selected == null) {
                 return;
             }
