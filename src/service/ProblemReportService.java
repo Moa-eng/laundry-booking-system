@@ -32,9 +32,32 @@ public class ProblemReportService {
     }
 
     public static void markProblemReport() {
+
+        if (problemReports.isEmpty()) {
+            System.out.println("No faults have been reported.");
+            return;
+        }
+
         showAllProblemReports();
-        System.out.println("Which report do you want to mark as resolved? Enter a number.");
-        int reportNo = Integer.parseInt(scanner.nextLine().trim());
+        System.out.println("Which report do you want to mark as resolved? Enter a number (or 0 to go back):");
+
+        int reportNo;
+        try {
+            reportNo = Integer.parseInt(scanner.nextLine().trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input. Please enter a number.");
+            return;
+        }
+
+        if (reportNo == 0) {
+            return;
+        }
+
+        if (reportNo < 1 || reportNo > problemReports.size()) {
+            System.out.println("No report found with number " + reportNo + ".");
+            return;
+        }
+
         ProblemReport report = problemReports.get(reportNo - 1);
 
         if (!report.isResolved()) {
@@ -44,8 +67,8 @@ public class ProblemReportService {
             if (answer.equalsIgnoreCase("yes")) {
                 report.setResolved(true);
                 System.out.println("Report no." + reportNo + " marked as resolved.");
-            } else if (answer.equalsIgnoreCase("no")){
-                System.out.println("No changes made");
+            } else if (answer.equalsIgnoreCase("no")) {
+                System.out.println("No changes made.");
             } else {
                 System.out.println("Wrong input, please try again.");
             }
