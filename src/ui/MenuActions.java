@@ -29,20 +29,9 @@ public class MenuActions {
             return;
         }
         while (true) {
-            System.out.println("Enter date (YYYY-MM-DD) or 0 to cancel");
-            String input = scanner.nextLine().trim();
-
-            if (input.equals("0")) {
-                System.out.println("Booking cancelled");
+            LocalDate date = selectDate();
+            if (date == null) {
                 return;
-            }
-
-            LocalDate date;
-            try {
-                date = LocalDate.parse(input);
-            } catch (DateTimeParseException e) {
-                System.out.println("Wrong input. Try using format YYYY-MM-DD or 0 to cancel");
-                continue;
             }
 
             if (date.isBefore(LocalDate.now())) {
@@ -52,27 +41,55 @@ public class MenuActions {
 
             System.out.println("Showing available slots for: " + date);
             bookingService.showSlots(date);
-            while (true) {
-                TimeSlot selectedSlot = selectTimeSlot();
-                if (selectedSlot == null) {
-                    break;
-                }
-
-                if (bookingService.isSlotBooked(date, selectedSlot)) {
-                    System.out.println("This slot is already booked! Please choose another one.");
-                    continue;
-                }
-
-                boolean bookingSuccessful = bookingService
-                        .createBooking(currentUser, date, selectedSlot);
-                if (bookingSuccessful) {
-                    System.out.println("Booking successful! You have laundry room booked for: "
-                            + selectedSlot + " date " + input);
-                    return;
-                }
+            if (bookSlot(currentUser, date)) {
+                return;
             }
         }
     }
+
+    private LocalDate selectDate() {
+        while (true) {
+            System.out.println("Enter date (YYYY-MM-DD) or 0 to cancel");
+            String input = scanner.nextLine().trim();
+
+            if (input.equals("0")) {
+                System.out.println("Booking cancelled");
+                return null;
+            }
+
+            LocalDate date;
+            try {
+                date = LocalDate.parse(input);
+            } catch (DateTimeParseException e) {
+                System.out.println("Wrong input. Try using format YYYY-MM-DD or 0 to cancel");
+                continue;
+            }
+            return date;
+        }
+    }
+
+    private boolean bookSlot(User currentUser, LocalDate date) {
+        while (true) {
+            TimeSlot selectedSlot = selectTimeSlot();
+            if (selectedSlot == null) {
+                return false;
+            }
+
+            if (bookingService.isSlotBooked(date, selectedSlot)) {
+                System.out.println("This slot is already booked! Please choose another one.");
+                continue;
+            }
+
+            boolean bookingSuccessful = bookingService
+                    .createBooking(currentUser, date, selectedSlot);
+            if (bookingSuccessful) {
+                System.out.println("Booking successful! You have laundry room booked for: "
+                        + selectedSlot + " date " + date);
+                return true;
+            }
+        }
+    }
+
 
     public void handleCancelBooking() {
         User currentUser = userService.getLoggedInUser();
@@ -84,6 +101,24 @@ public class MenuActions {
                 return;
             }
 
+            Booking selected = selectBooking(bookings);
+            if (selected == null) {
+                return;
+            }
+
+            boolean cancelled = bookingService.cancelBooking(
+                    currentUser,
+                    selected.getDate(),
+                    selected.getSlot()
+            );
+            if (cancelled) {
+                return;
+            }
+        }
+    }
+
+    private Booking selectBooking(List<Booking> bookings) {
+        while (true) {
             System.out.println("\n--- Select a booking to cancel ---");
             for (int i = 0; i < bookings.size(); i++) {
                 Booking b = bookings.get(i);
@@ -94,7 +129,7 @@ public class MenuActions {
             String input = scanner.nextLine().trim();
             if (input.equals("0")) {
                 System.out.println("Cancellation aborted");
-                return;
+                return null;
             }
 
             int choice;
@@ -110,18 +145,9 @@ public class MenuActions {
                 continue;
             }
 
-            Booking selected = bookings.get(choice - 1);
-            boolean cancelled = bookingService.cancelBooking(
-                    currentUser,
-                    selected.getDate(),
-                    selected.getSlot()
-            );
-            if (cancelled) {
-                return;
-            }
+            return bookings.get(choice - 1);
         }
     }
-
 
     private TimeSlot selectTimeSlot() {
         TimeSlot[] slots = TimeSlot.values();
