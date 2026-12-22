@@ -14,10 +14,12 @@ import java.util.List;
 import java.util.Scanner;
 
 public class MenuActions {
+    private final Scanner scanner;
     private final UserService userService;
     BookingService bookingService = BookingService.getInstance();
 
-    public MenuActions(UserService userService) {
+    public MenuActions(Scanner scanner, UserService userService) {
+        this.scanner = scanner;
         this.userService = userService;
     }
 
