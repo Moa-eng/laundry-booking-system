@@ -6,6 +6,5 @@ public class Main {
         Menu menu = new Menu();
         menu.welcomeMenu();
         menu.selectRole();
-
     }
 }
