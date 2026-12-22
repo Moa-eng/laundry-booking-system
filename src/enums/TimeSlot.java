@@ -20,4 +20,14 @@ public enum TimeSlot {
     public String toString() {
         return this.text;
     }
+
+    public static TimeSlot fromText(String text) {
+        for (TimeSlot slot : values()) {
+            if (slot.text.equals(text)) {
+                return slot;
+            }
+        }
+        throw new IllegalArgumentException("Unknown time slot: " + text);
+    }
+
 }

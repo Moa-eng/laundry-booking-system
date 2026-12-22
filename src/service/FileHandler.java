@@ -3,8 +3,6 @@ package service;
 import enums.TimeSlot;
 import model.Booking;
 import model.User;
-import service.UserService;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -20,10 +18,7 @@ public class FileHandler {
     Path file = Paths.get("bookings.txt");
 
     public void saveBookingToFile(Booking booking) throws IOException {
-
-        String line = booking.getUserId().getId() + ","
-                + booking.getDate() + ","
-                + booking.getSlot().getText();
+        String line = formatBooking(booking);
 
         Files.writeString(
                 file,
@@ -35,9 +30,7 @@ public class FileHandler {
     public void updateFile(List<Booking> bookings) throws IOException{
         List<String> lines = new ArrayList<>();
         for(Booking booking : bookings) {
-            String line = booking.getUserId().getId() + ","
-                    + booking.getDate() + ","
-                    +booking.getSlot().getText();
+            String line = formatBooking(booking);
             lines.add(line);
         }
         Files.write(
@@ -57,13 +50,12 @@ public class FileHandler {
 
             List<String> lines = Files.readAllLines(file);
 
-
             for (String line : lines) {
                 String[] parts = line.split(",");
                 if (parts.length == 3) {
                     String userId = parts[0].trim();
                     LocalDate date = LocalDate.parse(parts[1].trim());
-                    TimeSlot slot = TimeSlot.valueOf(parts[2].trim());
+                    TimeSlot slot = TimeSlot.fromText(parts[2].trim());
 
                     User user = userService.getUserById(userId);
 
@@ -75,4 +67,9 @@ public class FileHandler {
             return loadedBookings;
 
         }
+
+    private String formatBooking(Booking booking) {
+        return booking.getUserId().getId() + "," + booking.getDate() + "," + booking.getSlot().getText();
+    }
+
 }
