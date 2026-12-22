@@ -37,8 +37,7 @@ public class BookingService {
         }
         List<Booking> userBookings = new ArrayList<>();
         for (Booking booking : bookingList) {
-            User owner = booking.getUserId();
-            if (owner != null && owner.getId() != null && owner.getId().equals(loggedInUser.getId())) {
+            if (isOwner(booking, loggedInUser)) {
                 userBookings.add(booking);
             }
         }
@@ -47,11 +46,9 @@ public class BookingService {
 
     public boolean createBooking(User user, LocalDate date, TimeSlot slot) {
 
-        for (Booking booking : bookingList) {
-            if (booking.getDate().equals(date) && booking.getSlot() == slot) {
-                System.out.println("This time is already booked!");
-                return false;
-            }
+        if (isSlotBooked(date, slot)) {
+            System.out.println("This time is already booked!");
+            return false;
         }
 
         Booking newBooking = new Booking(user, date, slot);
@@ -72,47 +69,30 @@ public class BookingService {
             return false;
         }
 
-        Booking match = null;
-        for (Booking booking : bookingList) {
-            if (date.equals(booking.getDate()) && booking.getSlot() == slot) {
-                match = booking;
-                break;
-            }
-        }
+        Booking match = findBooking(date, slot);
         if (match == null) {
             System.out.println("No matching booking found");
             return false;
         }
-        User owner = match.getUserId();
-        boolean isOwner = owner != null
-                && owner.getId() != null
-                && owner.getId().equals(user.getId());
 
-        if (!isOwner && user.getRole() != UserRole.CARETAKER) {
+        if (!isOwner(match, user) && user.getRole() != UserRole.CARETAKER) {
             System.out.println("You can only cancel your own bookings!");
             return false;
         }
 
         bookingList.remove(match);
+
         try {
             fileHandler.updateFile(bookingList);
         } catch (IOException e) {
-            System.out.println("Could not update booking file" + e.getMessage());
+            System.out.println("Could not update booking file: " + e.getMessage());
         }
         System.out.println("The booking: " + date + " | " + slot + " is canceled");
         return true;
     }
 
     public boolean isSlotBooked(LocalDate date, TimeSlot slot) {
-        if (date == null || slot == null) {
-            return false;
-        }
-        for (Booking booking : bookingList) {
-            if (date.equals(booking.getDate()) && booking.getSlot() == slot) {
-                return true;
-            }
-        }
-        return false;
+       return findBooking(date, slot) != null;
     }
 
     public void showSlots(LocalDate date) {
@@ -151,24 +131,47 @@ public class BookingService {
 
     public void showBookings(User loggedInUser) {
 
+        List<Booking> bookings = getBookingsForUser(loggedInUser);
+
         if (loggedInUser.getRole() == UserRole.CARETAKER) {
             System.out.println("--- All bookings ---");
-            for (Booking booking : bookingList) {
+            if (bookings.isEmpty()) {
+                System.out.println("No bookings found.");
+                return;
+            }
+            for (Booking booking : bookings) {
                 System.out.println(booking.getDate() + " | " + booking.getSlot() + " | " + booking.getUserId().getId());
             }
-            return;
-        }
-        System.out.println("--- My bookings ---");
-        boolean hasBookings = false;
-        for (Booking booking : bookingList) {
-            User owner = booking.getUserId();
-            if (owner != null && owner.getId() != null && owner.getId().equals(loggedInUser.getId())) {
+        } else {
+            System.out.println("--- My bookings ---");
+            if (bookings.isEmpty()) {
+                System.out.println("You have no bookings yet!");
+                return;
+            }
+            for (Booking booking : bookings) {
                 System.out.println(booking.getDate() + " | " + booking.getSlot());
-                hasBookings = true;
             }
         }
-        if (!hasBookings) {
-            System.out.println("You have no bookings yet!");
-        }
     }
+
+    private Booking findBooking(LocalDate date, TimeSlot slot) {
+        if (date == null || slot == null) {
+            return null;
+        }
+        for (Booking booking : bookingList) {
+            if (date.equals(booking.getDate()) && booking.getSlot() == slot) {
+                return booking;
+            }
+        }
+        return null;
+    }
+
+    private boolean isOwner(Booking booking, User user){
+        if (booking == null || user == null) {
+            return false;
+        }
+        User owner = booking.getUserId();
+        return owner != null && owner.getId().equals(user.getId());
+    }
+
 }

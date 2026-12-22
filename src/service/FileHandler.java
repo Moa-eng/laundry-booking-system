@@ -14,7 +14,6 @@ import java.util.List;
 
 public class FileHandler {
 
-    private List<Booking> bookingList;
     Path file = Paths.get("bookings.txt");
 
     public void saveBookingToFile(Booking booking) throws IOException {
