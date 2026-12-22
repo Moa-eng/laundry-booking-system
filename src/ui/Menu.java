@@ -4,7 +4,6 @@ import enums.UserRole;
 import service.BookingService;
 import service.ProblemReportService;
 import service.UserService;
-
 import java.util.Scanner;
 
 public class Menu {
@@ -75,7 +74,7 @@ public class Menu {
                     menuActions.handleCancelBooking();
                     break;
                 case "4":
-                    menuActions.reportProblem();
+                    menuActions.reportProblem(scanner);
                     break;
                 case "0":
                     return;
@@ -103,7 +102,7 @@ public class Menu {
                     ProblemReportService.showAllProblemReports();
                     break;
                 case "2":
-                    menuActions.changeLaundryRoomStatus();
+                    menuActions.changeLaundryRoomStatus(scanner);
                     break;
                 case "3":
                     ProblemReportService.markProblemReport(scanner);

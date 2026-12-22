@@ -2,7 +2,6 @@ package service;
 
 import model.ProblemReport;
 import model.User;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;

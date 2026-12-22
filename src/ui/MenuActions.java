@@ -2,12 +2,10 @@ package ui;
 
 import enums.TimeSlot;
 import model.Booking;
-import model.ProblemReport;
 import model.User;
 import service.BookingService;
 import service.ProblemReportService;
 import service.UserService;
-
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;

@@ -4,7 +4,6 @@ import enums.TimeSlot;
 import enums.UserRole;
 import model.Booking;
 import model.User;
-
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
