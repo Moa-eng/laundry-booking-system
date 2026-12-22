@@ -14,10 +14,12 @@ import java.util.List;
 import java.util.Scanner;
 
 public class MenuActions {
+    private final Scanner scanner;
     private final UserService userService;
     BookingService bookingService = BookingService.getInstance();
 
-    public MenuActions(UserService userService) {
+    public MenuActions(Scanner scanner, UserService userService) {
+        this.scanner = scanner;
         this.userService = userService;
     }
 
@@ -28,7 +30,7 @@ public class MenuActions {
             return;
         }
         while (true) {
-            LocalDate date = selectDate();
+            LocalDate date = selectDate(scanner);
             if (date == null) {
                 return;
             }
@@ -69,7 +71,7 @@ public class MenuActions {
 
     private boolean bookSlot(User currentUser, LocalDate date) {
         while (true) {
-            TimeSlot selectedSlot = selectTimeSlot();
+            TimeSlot selectedSlot = selectTimeSlot(scanner);
             if (selectedSlot == null) {
                 return false;
             }
@@ -100,7 +102,7 @@ public class MenuActions {
                 return;
             }
 
-            Booking selected = selectBooking(bookings);
+            Booking selected = selectBooking(bookings, scanner);
             if (selected == null) {
                 return;
             }
