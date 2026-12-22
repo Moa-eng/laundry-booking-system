@@ -2,6 +2,7 @@ package ui;
 
 import enums.TimeSlot;
 import model.Booking;
+import model.ProblemReport;
 import model.User;
 import service.BookingService;
 import service.ProblemReportService;
@@ -13,12 +14,10 @@ import java.util.List;
 import java.util.Scanner;
 
 public class MenuActions {
-    private final Scanner scanner;
     private final UserService userService;
     BookingService bookingService = BookingService.getInstance();
 
-    public MenuActions(Scanner scanner, UserService userService) {
-        this.scanner = scanner;
+    public MenuActions(UserService userService) {
         this.userService = userService;
     }
 
@@ -47,7 +46,7 @@ public class MenuActions {
         }
     }
 
-    private LocalDate selectDate() {
+    private LocalDate selectDate(Scanner scanner) {
         while (true) {
             System.out.println("Enter date (YYYY-MM-DD) or 0 to cancel");
             String input = scanner.nextLine().trim();
@@ -117,7 +116,7 @@ public class MenuActions {
         }
     }
 
-    private Booking selectBooking(List<Booking> bookings) {
+    private Booking selectBooking(List<Booking> bookings, Scanner scanner) {
         while (true) {
             System.out.println("\n--- Select a booking to cancel ---");
             for (int i = 0; i < bookings.size(); i++) {
@@ -149,7 +148,7 @@ public class MenuActions {
         }
     }
 
-    private TimeSlot selectTimeSlot() {
+    private TimeSlot selectTimeSlot(Scanner scanner) {
         TimeSlot[] slots = TimeSlot.values();
 
         while (true) {
@@ -170,7 +169,7 @@ public class MenuActions {
         }
     }
 
-    public void reportProblem() {
+    public void reportProblem(Scanner scanner) {
         User user = userService.getLoggedInUser();
 
         System.out.println("Please describe your problem: ");
@@ -183,7 +182,7 @@ public class MenuActions {
         System.out.println("Signed by: " + "Resident: " + user.getId() + ", " + LocalDate.now());
     }
 
-    public void changeLaundryRoomStatus() {
+    public void changeLaundryRoomStatus(Scanner scanner) {
 
         if (!bookingService.isOutOfOrder()) {
             System.out.println("Do you want to mark the laundry room as out of order? Enter yes/no");

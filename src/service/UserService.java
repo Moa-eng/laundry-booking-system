@@ -9,14 +9,12 @@ import java.util.Scanner;
 public class UserService {
     private HashMap<String, User> users = new HashMap<>();
     private User loggedInUser;
-    private final Scanner scanner = new Scanner(System.in);
 
     public UserService() {
         addUser(new User("1001", "1234", UserRole.RESIDENT));
         addUser(new User("1002", "1234", UserRole.RESIDENT));
         addUser(new User("1003", "1234", UserRole.RESIDENT));
         addUser(new User("0000", "1234", UserRole.CARETAKER));
-
     }
 
     private void addUser(User user) {
@@ -37,7 +35,7 @@ public class UserService {
         return false;
     }
 
-    public boolean handleLogIn(UserRole selectedRole) {
+    public boolean handleLogIn(UserRole selectedRole, Scanner scanner) {
         String id;
         while (true) {
             if (selectedRole == UserRole.RESIDENT) {
@@ -71,7 +69,7 @@ public class UserService {
         return true;
     }
 
-    private boolean enterPassword(String id) {
+    private boolean enterPassword(String id, Scanner scanner) {
         while (true) {
             System.out.println("Enter password (or 0 to go back): ");
             String pin = scanner.nextLine().trim();

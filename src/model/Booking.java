@@ -19,23 +19,11 @@ public class Booking {
         return userId;
     }
 
-    public void setUserId(User userId) {
-        this.userId = userId;
-    }
-
     public LocalDate getDate() {
         return date;
     }
 
-    public void setDate(LocalDate date) {
-        this.date = date;
-    }
-
     public TimeSlot getSlot() {
         return slot;
-    }
-
-    public void setSlot(TimeSlot slot) {
-        this.slot = slot;
     }
 }

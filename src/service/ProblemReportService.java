@@ -9,8 +9,8 @@ import java.util.Scanner;
 
 
 public class ProblemReportService {
-    private static final ArrayList<ProblemReport> problemReports = new ArrayList<>();
-    static Scanner scanner = new Scanner(System.in);
+    public static final ArrayList<ProblemReport> problemReports = new ArrayList<>();
+
 
     public static void addProblemReport(User user, String description) {
         ProblemReport report = new ProblemReport(user, description, LocalDate.now(), false);
@@ -31,7 +31,7 @@ public class ProblemReportService {
         }
     }
 
-    public static void markProblemReport() {
+    public static void markProblemReport(Scanner scanner) {
 
         if (problemReports.isEmpty()) {
             System.out.println("No faults have been reported.");
