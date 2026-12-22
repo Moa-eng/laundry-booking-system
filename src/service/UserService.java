@@ -2,15 +2,16 @@ package service;
 
 import enums.UserRole;
 import model.User;
-
 import java.util.HashMap;
 import java.util.Scanner;
 
 public class UserService {
     private HashMap<String, User> users = new HashMap<>();
     private User loggedInUser;
+    private final Scanner scanner;
 
-    public UserService() {
+    public UserService(Scanner scanner) {
+        this.scanner = scanner;
         addUser(new User("1001", "1234", UserRole.RESIDENT));
         addUser(new User("1002", "1234", UserRole.RESIDENT));
         addUser(new User("1003", "1234", UserRole.RESIDENT));
@@ -35,7 +36,7 @@ public class UserService {
         return false;
     }
 
-    public boolean handleLogIn(UserRole selectedRole, Scanner scanner) {
+    public boolean handleLogIn(UserRole selectedRole) {
         String id;
         while (true) {
             if (selectedRole == UserRole.RESIDENT) {
@@ -69,7 +70,7 @@ public class UserService {
         return true;
     }
 
-    private boolean enterPassword(String id, Scanner scanner) {
+    private boolean enterPassword(String id) {
         while (true) {
             System.out.println("Enter password (or 0 to go back): ");
             String pin = scanner.nextLine().trim();
